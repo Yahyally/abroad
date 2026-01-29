@@ -2,6 +2,7 @@ import React from 'react'
 import { FaSchool, FaStethoscope } from 'react-icons/fa'
 
 function ProgramCard({ courseName, Faculty, Years,Level,image,Language }) {
+    
   return (
     <div className='group flex flex-col rounded-xl bg-white dark:bg-slate-800 p-0 shadow-card overflow-hidden hover:shadow-md transition-shadow'>
         <div class="w-full h-32 bg-cover bg-center relative" data-alt="Doctors analyzing medical scans">

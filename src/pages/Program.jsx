@@ -4,6 +4,7 @@ import ProgramCard from "../components/ProgramCard";
 import Data from '../data.json'
 
 function Program() {
+  console.log()
   return (
     <>
        <div className="relative flex items-center h-12 px-4">
@@ -53,6 +54,7 @@ function Program() {
           </div>
 
           {Data.slice(0, 4).map((item) => (
+            
                       <ProgramCard
                         key={item.id}
                         courseName={item.courseName}

@@ -7,21 +7,27 @@
         "Faculty":"Faculty of Medicine",
         "Years":6,
         "Language":"English & Turkish",
-        "Level":"Degree & Masterf",
-        "image":"./assets/medicine.png"
+        "Level":"Degree & Master",
+        "image":"../src/assets/medicine.png"
         
 
     },
     {
-         "id":1,
+        "id":2,
         "courseName":"Business Administration",
         "Faculty":"Faculty of Economics",
         "Years":4,
         "Language":"Dual Language",
         "Level":"BA Degree ",
-        "image":"./assets/medicine.png"  
+        "image":"../src/assets/business.png"  
     },
-    {
+    {"id":3,
+        "courseName":"Architecture",
+        "Faculty":"Faculty of Engineering",
+        "Years":4,
+        "Language":"Dual Language",
+        "Level":"BA Degree & Master",
+        "image":"../src/assets/architecture.png"
         
     }
 ]
