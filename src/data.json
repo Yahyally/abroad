@@ -1,0 +1,27 @@
+
+[
+
+    {
+        "id":1,
+        "courseName":"Medicine",
+        "Faculty":"Faculty of Medicine",
+        "Years":6,
+        "Language":"English & Turkish",
+        "Level":"Degree & Masterf",
+        "image":"./assets/medicine.png"
+        
+
+    },
+    {
+         "id":1,
+        "courseName":"Business Administration",
+        "Faculty":"Faculty of Economics",
+        "Years":4,
+        "Language":"Dual Language",
+        "Level":"BA Degree ",
+        "image":"./assets/medicine.png"  
+    },
+    {
+        
+    }
+]
