@@ -1,88 +1,93 @@
-import React from 'react'
-import { BrowserRouter as Router,Route, Switch,Link } from 'react-router-dom/cjs/react-router-dom.min'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import { FaBars, FaHeadphones, FaMoneyBill, FaSchool, FaUsers,} from "react-icons/fa";
-import { GiGraduateCap } from "react-icons/gi";
-import Footer from './components/Footer';
-import Program from "./pages/Program";
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router';  // ← key change here
+import Header from './components/Header';
+import Hero from './components/Hero';
+import { FaHeadphones, FaMoneyBill, FaUsers } from 'react-icons/fa';
+import { GiGraduateCap } from 'react-icons/gi';
+import Program from './pages/Program';
 import Contact from './pages/Contact';
 import Admission from './pages/Admission';
 
 function App() {
   return (
-   
     <Router>
-      <Switch>
-        <Route exact path="/">
-          <>
-            <Header/>
-            <Hero/>
-          </>
-        </Route>
-      </Switch>
-    
-    <Route exact path="/">
-    <div>
-      <h3 class="text-slate-900 dark:text-black tracking-light text-xl font-bold leading-tight px-4 text-left pb-2 pt-2">Quick Access</h3>
-      <div class="grid grid-cols-2 gap-3 p-4 pt-2">
-        <Link
-          to="/admission"
-          className="flex flex-col gap-2 rounded-xl bg-white p-4 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer"
-        >
-          <div className="p-3 rounded-full bg-primary/10 text-primary">
-            <GiGraduateCap size={36} />
-          </div>
-          <h2 className="text-slate-900 text-sm font-bold leading-tight">
-            Admission
-          </h2>
-        </Link>
+      <div className="min-h-screen bg-gray-50 dark:bg-white-900">
+        {/* Header shown on every page */}
+        <Header />
 
-        <Link 
-        to="/program"
-        class="flex flex-col gap-2 rounded-xl  dark:border-slate-700 bg-white dark:bg-white p-4 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-          <div class="p-3 rounded-full bg-primary/10 text-primary">
-          <FaMoneyBill size={36}/>
-          </div>
-          <h2 class="text-slate-900 dark:text-black text-sm font-bold leading-tight">Our Program</h2>
-        </Link>
-        <Link 
-        to="/program"
-        class="flex flex-col gap-2 rounded-xl  dark:border-slate-700 bg-white dark:bg-white p-4 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-          <div class="p-3 rounded-full bg-primary/10 text-primary">
-          <FaUsers size={36}/>
-          </div>
-          <h2 class="text-slate-900 dark:text-black text-sm font-bold leading-tight">Student Life</h2>
-        </Link>
-        <Link 
-        to="/contact"
-        class="flex flex-col gap-2 rounded-xl  dark:border-slate-700 bg-white dark:bg-white p-4 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-          <div class="p-3 rounded-full bg-primary/10 text-primary">
-          <FaHeadphones size={36}/>
-          </div>
-          <h2 class="text-slate-900 dark:text-black text-sm font-bold leading-tight">Contact Us</h2>
-        </Link>
+        <Routes>
+          {/* Home page (/) */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+
+                <div className="max-w-5xl mx-auto px-4 py-6">
+                  <h3 className="text-slate-900 dark:text-white tracking-tight text-xl font-bold leading-tight pb-2">
+                    Quick Access
+                  </h3>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    <Link
+                      to="/admission"
+                      className="flex flex-col gap-2 rounded-xl bg-white dark:bg-gray-800 p-5 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 dark:border-gray-700"
+                    >
+                      <div className="p-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                        <GiGraduateCap size={36} />
+                      </div>
+                      <h2 className="text-slate-900 dark:text-white text-sm font-bold leading-tight">
+                        Admission
+                      </h2>
+                    </Link>
+
+                    <Link
+                      to="/program"
+                      className="flex flex-col gap-2 rounded-xl bg-white dark:bg-gray-800 p-5 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 dark:border-gray-700"
+                    >
+                      <div className="p-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                        <FaMoneyBill size={36} />
+                      </div>
+                      <h2 className="text-slate-900 dark:text-white text-sm font-bold leading-tight">
+                        Our Program
+                      </h2>
+                    </Link>
+
+                    <Link
+                      to="/program"  // Consider changing this to a real /student-life route later
+                      className="flex flex-col gap-2 rounded-xl bg-white dark:bg-gray-800 p-5 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 dark:border-gray-700"
+                    >
+                      <div className="p-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                        <FaUsers size={36} />
+                      </div>
+                      <h2 className="text-slate-900 dark:text-white text-sm font-bold leading-tight">
+                        Student Life
+                      </h2>
+                    </Link>
+
+                    <Link
+                      to="/contact"
+                      className="flex flex-col gap-2 rounded-xl bg-white dark:bg-gray-800 p-5 items-center justify-center text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer border border-gray-200 dark:border-gray-700"
+                    >
+                      <div className="p-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                        <FaHeadphones size={36} />
+                      </div>
+                      <h2 className="text-slate-900 dark:text-white text-sm font-bold leading-tight">
+                        Contact Us
+                      </h2>
+                    </Link>
+                  </div>
+                </div>
+              </>
+            }
+          />
+
+          <Route path="/admission" element={<Admission />} />
+          <Route path="/program" element={<Program />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </div>
-    </div>
-    </Route>
-   
-      <Switch>
-        <Route path="/admission">
-          <Admission/>
-        </Route>
-        <Route path="/program" >
-          <Program/>
-          
-        </Route>
-        <Route path="/contact">
-          <Contact/>
-        </Route>
-      </Switch>
-
     </Router>
-
-  
-  )
+  );
 }
 
-export default App
+export default App;
